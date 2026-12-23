@@ -1,0 +1,79 @@
+import type { RuleId } from '../src/types.ts';
+
+/** For each stack and rule: code that breaks the rule, and the same code corrected. */
+export interface Stack {
+  file: string;
+  wrap?: (code: string) => string;
+  rules: Partial<Record<RuleId, [bad: string, good: string]>>;
+}
+
+const body = (code: string) => `<!doctype html><html lang="en"><head><title>t</title></head><body>${code}</body></html>`;
+const component = (code: string) => `export const A = () => (${code});`;
+
+export const STACKS: Record<string, Stack> = {
+  css: {
+    file: 'a.css',
+    rules: {
+      'min-font-size': ['.a { font-size: 0.6rem }', '.a { font-size: 0.6875rem }'],
+      'thin-font-weight': ['.a { font-weight: 200 }', '.a { font-weight: 400 }'],
+      'type-scale': ['.a { font: 500 14px/1.4 system-ui }', '.a { font: 500 15px/1.4 system-ui }'],
+      contrast: ['.a { color: #999; background: #fff }', '.a { color: #595959; background: #fff }'],
+      'touch-target': ['.icon-button { width: 24px; height: 24px }', '.icon-button { width: 44px; height: 44px }'],
+      'hardcoded-color': ['.a { border: 1px solid rgb(0 0 0 / 20%) }', ':root { --line: #ccc } .a { border: 1px solid var(--line, #ccc) }'],
+      'text-scaling-disabled': ['html { -webkit-text-size-adjust: none }', 'html { -webkit-text-size-adjust: 100% }'],
+    },
+  },
+  scss: {
+    file: 'a.scss',
+    rules: {
+      'min-font-size': ['.a { &__note { font-size: 9px } }', '.a { &__note { font-size: 11px } }'],
+      'hardcoded-color': ['.a { &:hover { color: #123456 } }', '$ink: #123456; .a { &:hover { color: $ink } }'],
+    },
+  },
+  html: {
+    file: 'a.html',
+    wrap: body,
+    rules: {
+      'min-font-size': ['<p style="font-size: 9px">x</p>', '<p style="font-size: 13px">x</p>'],
+      'thin-font-weight': ['<style>p { font-weight: 300 }</style>', '<style>p { font-weight: 400 }</style>'],
+      'type-scale': ['<p class="text-[19px]">x</p>', '<p class="text-[20px]">x</p>'],
+      contrast: ['<p style="color: #aaa; background-color: white">x</p>', '<p style="color: #333; background-color: white">x</p>'],
+      'touch-target': ['<button style="height: 20px">Save</button>', '<button style="height: 44px">Save</button>'],
+      'icon-button-label': ['<button><svg></svg></button>', '<button aria-label="Close"><svg></svg></button>'],
+      'hardcoded-color': ['<p style="color: #333">x</p>', '<p style="color: var(--label)">x</p>'],
+      'text-scaling-disabled': [
+        '<meta name="viewport" content="width=device-width, user-scalable=no">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+      ],
+    },
+  },
+  tsx: {
+    file: 'a.tsx',
+    wrap: component,
+    rules: {
+      'min-font-size': ['<p style={{ fontSize: 9 }}>x</p>', '<p style={{ fontSize: 13 }}>x</p>'],
+      'thin-font-weight': ['<p style={{ fontWeight: 300 }}>x</p>', '<p style={{ fontWeight: 400 }}>x</p>'],
+      'type-scale': ["<p style={{ fontSize: '19px' }}>x</p>", "<p style={{ fontSize: '20px' }}>x</p>"],
+      contrast: ["<p style={{ color: '#aaa', background: '#fff' }}>x</p>", "<p style={{ color: '#333', background: '#fff' }}>x</p>"],
+      'touch-target': ['<button style={{ height: 20 }}>Save</button>', '<button style={{ height: 44 }}>Save</button>'],
+      'icon-button-label': ['<button><TrashIcon /></button>', '<button aria-label="Delete"><TrashIcon /></button>'],
+      'hardcoded-color': ["<p style={{ color: '#333' }}>x</p>", "<p style={{ color: 'var(--label)' }}>x</p>"],
+      'text-scaling-disabled': [
+        '<meta name="viewport" content="maximum-scale=1" />',
+        '<meta name="viewport" content="maximum-scale=5" />',
+      ],
+    },
+  },
+  tailwind: {
+    file: 'a.tsx',
+    wrap: component,
+    rules: {
+      'min-font-size': ['<p className="text-[10px]">x</p>', '<p className="text-xs">x</p>'],
+      'thin-font-weight': ['<p className="font-light">x</p>', '<p className="font-normal">x</p>'],
+      'type-scale': ["<p className={cn('text-sm', extra)}>x</p>", "<p className={cn('text-base', extra)}>x</p>"],
+      contrast: ['<p className="text-white bg-[#ffcc00]">x</p>', '<p className="text-black bg-[#ffcc00]">x</p>'],
+      'touch-target': ['<button className="size-6">Go</button>', '<button className="size-11">Go</button>'],
+      'hardcoded-color': ['<p className="text-[#333]">x</p>', '<p className="text-label">x</p>'],
+    },
+  },
+};

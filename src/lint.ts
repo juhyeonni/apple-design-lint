@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
 import { cssSubjects } from './adapters/css.ts';
+import { htmlSubjects } from './adapters/html.ts';
+import { jsxSubjects } from './adapters/jsx.ts';
 import type { Config } from './config.ts';
 import { PROFILES } from './profiles.ts';
 import { check, SOURCES } from './rules.ts';
@@ -11,6 +13,13 @@ type Adapter = (text: string) => Subject[];
 const ADAPTERS: Record<string, Adapter> = {
   '.css': (t) => cssSubjects(t),
   '.scss': (t) => cssSubjects(t, 'scss'),
+  '.html': htmlSubjects,
+  '.htm': htmlSubjects,
+  '.jsx': (t) => jsxSubjects(t),
+  '.tsx': (t) => jsxSubjects(t),
+  '.js': (t) => jsxSubjects(t),
+  '.mjs': (t) => jsxSubjects(t),
+  '.ts': (t) => jsxSubjects(t, false),
 };
 
 /** UI source types without an adapter. Other files hold no design and are passed over when a folder is walked. */
@@ -35,13 +44,13 @@ export function lint(paths: string[], cwd: string, config: Config): Report {
   const files = new Set(paths.flatMap((p) => walk(p)));
   for (const path of files) {
     const file = relative(cwd, path) || basename(path);
-    const adapter = ADAPTERS[extname(path)];
-    if (!adapter) {
-      report.skipped.push({ file, reason: `${extname(path) || 'this'} files are not supported` });
+    const ext = extname(path);
+    if (!(ext in ADAPTERS)) {
+      report.skipped.push({ file, reason: `${ext || 'these'} files are not supported` });
       continue;
     }
     try {
-      report.findings.push(...lintText(readFileSync(path, 'utf8'), adapter, file, config));
+      report.findings.push(...lintText(readFileSync(path, 'utf8'), ext, file, config));
       report.filesChecked++;
     } catch (e) {
       report.skipped.push({ file, reason: `could not be parsed: ${(e as Error).message.split('\n')[0]}` });
@@ -50,9 +59,9 @@ export function lint(paths: string[], cwd: string, config: Config): Report {
   return report;
 }
 
-function lintText(text: string, adapter: Adapter, file: string, { profile, rules }: Config): Finding[] {
+export function lintText(text: string, ext: string, file: string, { profile, rules }: Config): Finding[] {
   const seen = new Set<string>();
-  return adapter(text)
+  return ADAPTERS[ext]!(text)
     .flatMap((s) => check(s, PROFILES[profile]))
     .flatMap((f) => {
       const severity = rules[f.rule] ?? f.severity;

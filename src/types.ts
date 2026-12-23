@@ -36,6 +36,8 @@ export interface Subject {
   background?: Located<string>;
   width?: Located<number>;
   height?: Located<number>;
+  minWidth?: Located<number>;
+  minHeight?: Located<number>;
   interactive?: boolean;
   unlabeledIconButton?: Located<string>;
   rawColors?: Located<string>[];
