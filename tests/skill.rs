@@ -1,5 +1,6 @@
 #[path = "common/mod.rs"]
 mod common;
+use apple_design_lint::types::RuleId;
 use apple_design_lint::values::{contrast_ratio, css_length, opaque_color};
 use common::run;
 use serde_json::Value;
@@ -94,4 +95,54 @@ fn the_tokens_use_system_fonts_and_ship_none() {
     for shipped in ["@font-face", "SF Pro", "SF Compact", "New York", "url("] {
         assert!(!css.contains(shipped), "{shipped}");
     }
+}
+
+const GUIDE: &str = "https://developer.apple.com/design/human-interface-guidelines/";
+
+/// The `### ` sections of the guide's rule chapter: rule id and body.
+fn documented_rules() -> Vec<(String, String)> {
+    let guide = read("guide.md");
+    let chapter = guide.split("\n## ").find(|c| c.starts_with("Rules the lint checks")).expect("the rule chapter");
+    let sections = chapter.split("\n### ").skip(1);
+    sections.map(|s| s.split_once('\n').unwrap()).map(|(id, body)| (id.trim_matches('`').into(), body.into())).collect()
+}
+
+#[test]
+fn the_guide_documents_exactly_the_rules_of_the_lint() {
+    let rules = documented_rules();
+    let ids: Vec<&str> = rules.iter().map(|(id, _)| id.as_str()).collect();
+    assert_eq!(ids, RuleId::ALL.map(RuleId::id));
+    for (id, body) in &rules {
+        let source = RuleId::from_id(id).unwrap().source();
+        assert!(source.starts_with(GUIDE));
+        assert!(body.contains(&format!("Source: <{source}>, checked 20")), "{id} lacks its source or check date");
+    }
+}
+
+#[test]
+fn the_guide_says_whose_the_severities_are_and_what_not_to_ship() {
+    let guide = read("guide.md");
+    assert!(guide.contains("The severities are this project's choice, not Apple's."));
+    assert!(guide.contains("Do not ship San Francisco fonts or SF Symbols outside Apple platforms."));
+}
+
+#[test]
+fn every_chapter_of_guidance_names_its_source() {
+    let guide = read("guide.md");
+    let chapter = guide.split("\n## ").find(|c| c.starts_with("Review checklist")).expect("the checklist");
+    for section in chapter.split("\n### ").skip(1) {
+        assert!(section.contains(GUIDE), "{}", section.lines().next().unwrap());
+    }
+}
+
+#[test]
+fn the_skill_names_itself_and_tells_the_agent_the_workflow_in_order() {
+    let skill = read("SKILL.md");
+    let (front, body) = skill.strip_prefix("---\n").and_then(|s| s.split_once("\n---\n")).expect("front matter");
+    for key in ["name: ", "description: "] {
+        assert!(front.lines().any(|l| l.strip_prefix(key).is_some_and(|v| !v.trim().is_empty())), "{key}");
+    }
+    let steps = ["Read `guide.md`", "**Build**", "apple-design-lint --format json", "until no error is left"];
+    let at: Vec<usize> = steps.iter().map(|s| body.find(s).unwrap_or_else(|| panic!("missing: {s}"))).collect();
+    assert!(at.is_sorted(), "{at:?}");
 }
