@@ -1,0 +1,28 @@
+{
+  "name": "apple-design-lint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "apple-design-lint": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "lint:examples": "node src/cli.ts examples"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.1.9",
+    "@babel/types": "^8.1.8",
+    "parse5": "^8.1.1",
+    "postcss": "^8.5.35",
+    "postcss-scss": "^4.0.9"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
