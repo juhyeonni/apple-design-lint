@@ -1,0 +1,104 @@
+/* Same values as tokens.json. Text and spacing are in rem so that they follow the reader's text size. */
+:root {
+  color-scheme: light dark;
+
+  --color-background: #ffffff;
+  --color-background-grouped: #f2f2f7;
+  --color-surface: #ffffff;
+  --color-fill: #e5e5ea;
+  --color-label: #000000;
+  --color-label-secondary: #55555a;
+  --color-separator: #c6c6c8;
+  --color-accent: #0a58cc;
+  --color-accent-fill: #0a58cc;
+  --color-on-accent-fill: #ffffff;
+  --color-destructive: #b81026;
+  --color-destructive-fill: #b81026;
+  --color-on-destructive-fill: #ffffff;
+  --color-success: #006626;
+  --color-warning: #804a00;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", monospace;
+
+  --text-large-title-size: 2.125rem;
+  --text-large-title-line: 2.5625rem;
+  --text-large-title-weight: 400;
+  --text-title1-size: 1.75rem;
+  --text-title1-line: 2.125rem;
+  --text-title1-weight: 400;
+  --text-title2-size: 1.375rem;
+  --text-title2-line: 1.75rem;
+  --text-title2-weight: 400;
+  --text-title3-size: 1.25rem;
+  --text-title3-line: 1.5625rem;
+  --text-title3-weight: 400;
+  --text-headline-size: 1.0625rem;
+  --text-headline-line: 1.375rem;
+  --text-headline-weight: 600;
+  --text-body-size: 1.0625rem;
+  --text-body-line: 1.375rem;
+  --text-body-weight: 400;
+  --text-callout-size: 1rem;
+  --text-callout-line: 1.3125rem;
+  --text-callout-weight: 400;
+  --text-subhead-size: 0.9375rem;
+  --text-subhead-line: 1.25rem;
+  --text-subhead-weight: 400;
+  --text-footnote-size: 0.8125rem;
+  --text-footnote-line: 1.125rem;
+  --text-footnote-weight: 400;
+  --text-caption1-size: 0.75rem;
+  --text-caption1-line: 1rem;
+  --text-caption1-weight: 400;
+  --text-caption2-size: 0.6875rem;
+  --text-caption2-line: 0.8125rem;
+  --text-caption2-weight: 400;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.75rem;
+  --space-lg: 1rem;
+  --space-xl: 1.5rem;
+  --space-2xl: 2rem;
+  --space-3xl: 3rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  --control-min: 28px;
+  --control-default: 44px;
+
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #000000;
+    --color-background-grouped: #1c1c1e;
+    --color-surface: #1c1c1e;
+    --color-fill: #2c2c2e;
+    --color-label: #ffffff;
+    --color-label-secondary: #aeaeb2;
+    --color-separator: #48484a;
+    --color-accent: #5cb8ff;
+    --color-accent-fill: #1f6be8;
+    --color-on-accent-fill: #ffffff;
+    --color-destructive: #ff8a8e;
+    --color-destructive-fill: #c4122a;
+    --color-on-destructive-fill: #ffffff;
+    --color-success: #4ad968;
+    --color-warning: #ffb340;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+  }
+}
