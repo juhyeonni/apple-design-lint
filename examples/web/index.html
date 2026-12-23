@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kyoto · Trips</title>
+    <link rel="stylesheet" href="../../skill/tokens.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg hidden>
+      <defs>
+        <symbol id="today" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M4 10h16M8 3v4M16 3v4" /></symbol>
+        <symbol id="map" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+        <symbol id="tickets" viewBox="0 0 24 24"><path d="M4 7h16v3.5a1.5 1.5 0 0 0 0 3V17H4v-3.5a1.5 1.5 0 0 0 0-3Z" /><path d="M14 7v10" /></symbol>
+        <symbol id="train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3" /><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4M9.5 14h.01M14.5 14h.01" /></symbol>
+        <symbol id="temple" viewBox="0 0 24 24"><path d="M3 9c4 0 7-2 9-5 2 3 5 5 9 5M6 9v11M18 9v11M4 20h16M9 13h6" /></symbol>
+        <symbol id="meal" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0ZM9 20h6M9 7V4M13 7V4" /></symbol>
+        <symbol id="bed" viewBox="0 0 24 24"><path d="M3 19V6M3 16h18M21 19v-5a3 3 0 0 0-3-3h-7v5" /><circle cx="7" cy="11.5" r="1.5" /></symbol>
+        <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      </defs>
+    </svg>
+
+    <nav class="sections" aria-label="Sections">
+      <a href="#today" aria-current="page"><svg aria-hidden="true"><use href="#today" /></svg>Today</a>
+      <a href="#map"><svg aria-hidden="true"><use href="#map" /></svg>Map</a>
+      <a href="#tickets"><svg aria-hidden="true"><use href="#tickets" /></svg>Tickets</a>
+    </nav>
+
+    <main>
+      <header class="title">
+        <div>
+          <p class="eyebrow">Friday, April 3</p>
+          <h1>Kyoto</h1>
+        </div>
+        <button class="icon-button" type="button" aria-label="Add to today's plan"><svg aria-hidden="true"><use href="#plus" /></svg></button>
+      </header>
+
+      <div class="columns">
+        <section class="next" aria-labelledby="next-title">
+          <p class="status"><svg aria-hidden="true"><use href="#train" /></svg>Leaves in 24 min, on time</p>
+          <h2 id="next-title">Nara Line to Inari</h2>
+          <dl>
+            <div><dt>Departs</dt><dd>9:42</dd></div>
+            <div><dt>Arrives</dt><dd>9:47</dd></div>
+            <div><dt>Platform</dt><dd>10</dd></div>
+          </dl>
+          <button class="primary-button" type="button" id="show-ticket">Show ticket</button>
+        </section>
+
+        <section aria-labelledby="plan-title">
+          <h2 id="plan-title">Later today</h2>
+          <ul class="plan">
+            <li><a href="#shrine"><svg aria-hidden="true"><use href="#temple" /></svg><span><strong>Fushimi Inari Shrine</strong><small>Walk to the summit, about 2 hours</small></span><time>10:00</time><svg class="chevron" aria-hidden="true"><use href="#chevron" /></svg></a></li>
+            <li><a href="#lunch"><svg aria-hidden="true"><use href="#meal" /></svg><span><strong>Lunch at Nishiki Market</strong><small>No booking needed</small></span><time>13:00</time><svg class="chevron" aria-hidden="true"><use href="#chevron" /></svg></a></li>
+            <li><a href="#hotel"><svg aria-hidden="true"><use href="#bed" /></svg><span><strong>Check in at the guesthouse</strong><small>Higashiyama, 2 nights</small></span><time>16:00</time><svg class="chevron" aria-hidden="true"><use href="#chevron" /></svg></a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="ticket" aria-labelledby="ticket-title">
+      <header>
+        <h2 id="ticket-title">Ticket</h2>
+        <form method="dialog"><button class="icon-button" aria-label="Close"><svg aria-hidden="true"><use href="#close" /></svg></button></form>
+      </header>
+      <p class="code">KY 4821</p>
+      <p>Kyoto to Inari, 1 adult. Show this code to the staff at the gate.</p>
+    </dialog>
+
+    <script>
+      const ticket = document.getElementById('ticket');
+      document.getElementById('show-ticket').addEventListener('click', () => ticket.showModal());
+    </script>
+  </body>
+</html>

@@ -146,3 +146,34 @@ fn the_skill_names_itself_and_tells_the_agent_the_workflow_in_order() {
     let at: Vec<usize> = steps.iter().map(|s| body.find(s).unwrap_or_else(|| panic!("missing: {s}"))).collect();
     assert!(at.is_sorted(), "{at:?}");
 }
+
+#[test]
+fn the_examples_cover_web_and_react_native_and_pass_the_lint() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let report = common::json(root, &["examples"]);
+    assert_eq!(report["findings"], serde_json::json!([]));
+    assert_eq!(report["skipped"], serde_json::json!([]));
+    assert_eq!(report["filesChecked"], 3);
+}
+
+#[test]
+fn the_readme_says_which_stacks_each_rule_reads_and_how() {
+    let readme = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("README.md")).unwrap();
+    let header = readme.lines().find(|l| l.starts_with("| Rule |")).expect("the rule table");
+    for stack in ["CSS", "HTML", "JSX/TSX", "React Native", "SwiftUI", "Flutter"] {
+        assert!(header.contains(stack), "{stack}");
+    }
+    for rule in RuleId::ALL {
+        assert!(readme.lines().any(|l| l.starts_with(&format!("| `{}` |", rule.id()))), "{}", rule.id());
+    }
+    assert!(readme.contains("Swift and Dart are matched by pattern"));
+}
+
+#[test]
+fn cards_stand_out_and_the_scrim_darkens_in_both_themes() {
+    for theme in ["light", "dark"] {
+        let t = json_tokens(theme);
+        assert_ne!(t["color-surface"], t["color-background-grouped"], "{theme}");
+        assert!(t.get("color-scrim").is_some_and(|c| c.starts_with("rgb(0 0 0 / ")), "{theme}");
+    }
+}

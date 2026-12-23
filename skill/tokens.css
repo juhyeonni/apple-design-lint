@@ -8,6 +8,7 @@
   --color-fill: #e5e5ea;
   --color-label: #000000;
   --color-label-secondary: #55555a;
+  --color-scrim: rgb(0 0 0 / 35%);
   --color-separator: #c6c6c8;
   --color-accent: #0a58cc;
   --color-accent-fill: #0a58cc;
@@ -79,11 +80,12 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --color-background: #000000;
-    --color-background-grouped: #1c1c1e;
+    --color-background-grouped: #000000;
     --color-surface: #1c1c1e;
     --color-fill: #2c2c2e;
     --color-label: #ffffff;
     --color-label-secondary: #aeaeb2;
+    --color-scrim: rgb(0 0 0 / 60%);
     --color-separator: #48484a;
     --color-accent: #5cb8ff;
     --color-accent-fill: #1f6be8;

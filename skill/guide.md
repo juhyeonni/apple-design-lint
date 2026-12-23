@@ -16,7 +16,7 @@ The guidance is restated from Apple's [Human Interface Guidelines](https://devel
 `tokens.css` and `tokens.json` hold the same values: colors by role with light and dark values, text styles, spacing, corner radii, control sizes and motion. Text styles and control sizes are the HIG's iOS values. Colors, spacing, radii and motion are this project's choices.
 
 - Text: `large-title`, `title1` to `title3` for headings; `headline` for a row or card title; `body` for reading; `subhead` and `footnote` for supporting text; `caption1` and `caption2` for labels on images and charts.
-- Color: `background-grouped` behind cards and lists, `surface` for the cards; `label` and `label-secondary` for text; `accent` for links and icons that act; `accent-fill` with `on-accent-fill` for the prominent button.
+- Color: `background-grouped` behind cards and lists, `surface` for the cards; `label` and `label-secondary` for text; `accent` for links and icons that act; `accent-fill` with `on-accent-fill` for the prominent button; `scrim` behind a sheet or dialog.
 - Space: `sm` inside a group, `lg` for screen edges and card padding, `xl` or more between groups.
 
 ## Fonts, icons and other assets
