@@ -80,3 +80,48 @@ test('react-native: a pressable style function is read', () => {
   const code = 'const A = () => <Pressable style={({ pressed }) => [{ height: 20 }, pressed && { opacity: 0.5 }]}><Text>Go</Text></Pressable>;';
   assert.equal(count('a.tsx', code, 'touch-target'), 1);
 });
+
+const swift = (code: string, rule: RuleId) => count('A.swift', code, rule);
+const dart = (code: string, rule: RuleId) => count('a.dart', code, rule);
+
+test('swiftui: a fixed system size is a warning because it does not follow the text size setting', () => {
+  const found = lint('A.swift', 'Text("x").font(.system(size: 17))');
+  assert.deepEqual(found.map((f) => [f.rule, f.severity]), [['text-scaling-disabled', 'warning']]);
+});
+
+test('swiftui: symbols are not text, and comments and strings are not code', () => {
+  assert.deepEqual(lint('A.swift', 'Image(systemName: "star").font(.system(size: 9))'), []);
+  assert.deepEqual(lint('A.swift', '// Text("x").font(.system(size: 9))\n/* .font(.system(size: 9)) */\nlet s = ".font(.system(size: 9))"'), []);
+});
+
+test('swiftui: a labeled button, a padded label and a larger frame are left alone', () => {
+  assert.equal(swift('Button { } label: { Image(systemName: "x") }', 'icon-button-label'), 1);
+  assert.equal(swift('Button("Add", systemImage: "plus") { add() }', 'icon-button-label'), 0);
+  assert.equal(swift('Button { } label: { Label("Add", systemImage: "plus") }', 'icon-button-label'), 0);
+  assert.equal(swift('Button { } label: { CustomIcon() }', 'icon-button-label'), 0);
+  assert.equal(swift('Button { } label: { Image(systemName: "x").accessibilityLabel("Close") }', 'icon-button-label'), 0);
+  assert.equal(swift('Button { } label: { Text("x").frame(height: 20) }', 'touch-target'), 1);
+  assert.equal(swift('Button { } label: { Text("x").frame(height: 20).padding(12) }', 'touch-target'), 0);
+  assert.equal(swift('Button { } label: { Icon().frame(width: 20, height: 20).frame(width: 44, height: 44) }', 'touch-target'), 0);
+});
+
+test('swiftui: a lower text size limit is fine, an upper limit below the accessibility sizes is not', () => {
+  assert.equal(swift('A().dynamicTypeSize(...DynamicTypeSize.xLarge)', 'text-scaling-disabled'), 1);
+  assert.equal(swift('A().dynamicTypeSize(.small ... .xxLarge)', 'text-scaling-disabled'), 1);
+  assert.equal(swift('A().dynamicTypeSize(DynamicTypeSize.large...)', 'text-scaling-disabled'), 0);
+});
+
+test('flutter: button styles, theme colors and labeled icons', () => {
+  assert.equal(dart('final s = ElevatedButton.styleFrom(minimumSize: Size(64, 24));', 'touch-target'), 0);
+  assert.equal(dart('final s = ElevatedButton.styleFrom(fixedSize: const Size(64, 24));', 'touch-target'), 1);
+  assert.equal(dart('final s = ElevatedButton.styleFrom(foregroundColor: Colors.white, backgroundColor: Color(0xFFFFCC00));', 'contrast'), 1);
+  assert.equal(dart('final c = ColorScheme.light(primary: Color(0xFF336699));', 'hardcoded-color'), 0);
+  assert.equal(dart("IconButton(icon: Icon(Icons.add, semanticLabel: 'Add'), onPressed: f)", 'icon-button-label'), 0);
+  assert.equal(dart('IconButton(icon: Icon(Icons.add), onPressed: f)', 'icon-button-label'), 1);
+  assert.deepEqual(lint('a.dart', "// TextStyle(fontSize: 9)\nfinal s = 'TextStyle(fontSize: 9)';"), []);
+});
+
+test('swift and dart: the reported line is the line of the value', () => {
+  assert.equal(lint('A.swift', 'Text("x")\n  .bold()\n  .fontWeight(.thin)')[0]?.line, 3);
+  assert.equal(lint('a.dart', 'TextStyle(\n  height: 1,\n  fontSize: 9,\n)')[0]?.line, 3);
+});

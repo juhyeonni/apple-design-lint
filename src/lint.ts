@@ -1,8 +1,10 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
 import { cssSubjects } from './adapters/css.ts';
+import { dartSubjects } from './adapters/dart.ts';
 import { htmlSubjects } from './adapters/html.ts';
 import { jsxSubjects } from './adapters/jsx.ts';
+import { swiftSubjects } from './adapters/swift.ts';
 import type { Config } from './config.ts';
 import { PROFILES } from './profiles.ts';
 import { check, SOURCES } from './rules.ts';
@@ -19,6 +21,8 @@ const ADAPTERS: Record<string, Adapter> = {
   '.tsx': (t) => jsxSubjects(t),
   '.js': (t) => jsxSubjects(t),
   '.mjs': (t) => jsxSubjects(t),
+  '.swift': swiftSubjects,
+  '.dart': dartSubjects,
   '.ts': (t) => jsxSubjects(t, false),
 };
 

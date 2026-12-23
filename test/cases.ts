@@ -105,4 +105,53 @@ export const STACKS: Record<string, Stack> = {
       ],
     },
   },
+  swiftui: {
+    file: 'A.swift',
+    wrap: (code) => `struct A: View {\n  var body: some View {\n${code}\n  }\n}`,
+    rules: {
+      'min-font-size': ['Text("x").font(.system(size: 9))', 'Text("x").font(.caption2)'],
+      'thin-font-weight': ['Text("x").fontWeight(.light)', 'Text("x").fontWeight(.medium)'],
+      'type-scale': ['Text("x").font(.custom("Inter", size: 14, relativeTo: .body))', 'Text("x").font(.custom("Inter", size: 15, relativeTo: .body))'],
+      contrast: [
+        'Text("x")\n  .foregroundStyle(Color(red: 0.7, green: 0.7, blue: 0.7))\n  .background(Color.white)',
+        'Text("x")\n  .foregroundStyle(Color(red: 0.2, green: 0.2, blue: 0.2))\n  .background(Color.white)',
+      ],
+      'touch-target': [
+        'Button { go() } label: { Text("Go").frame(width: 24, height: 24) }',
+        'Button { go() } label: { Text("Go").frame(width: 44, height: 44) }',
+      ],
+      'icon-button-label': [
+        'Button(action: remove) { Image(systemName: "trash") }',
+        'Button(action: remove) { Image(systemName: "trash") }.accessibilityLabel("Delete")',
+      ],
+      'hardcoded-color': ['Text("x").foregroundColor(Color(hex: "#336699"))', 'Text("x").foregroundStyle(.secondary)'],
+      'text-scaling-disabled': ['VStack { }.dynamicTypeSize(.large)', 'VStack { }.dynamicTypeSize(...DynamicTypeSize.accessibility3)'],
+    },
+  },
+  flutter: {
+    file: 'a.dart',
+    wrap: (code) => `Widget build(BuildContext context) {\n  return ${code};\n}`,
+    rules: {
+      'min-font-size': ["Text('x', style: TextStyle(fontSize: 9))", "Text('x', style: TextStyle(fontSize: 13))"],
+      'thin-font-weight': ["Text('x', style: TextStyle(fontWeight: FontWeight.w300))", "Text('x', style: TextStyle(fontWeight: FontWeight.w400))"],
+      'type-scale': ["Text('x', style: const TextStyle(fontSize: 14.0))", "Text('x', style: const TextStyle(fontSize: 15.0))"],
+      contrast: [
+        "Text('x', style: TextStyle(color: Color(0xFFAAAAAA), backgroundColor: Colors.white))",
+        "Text('x', style: TextStyle(color: Color(0xFF333333), backgroundColor: Colors.white))",
+      ],
+      'touch-target': [
+        "SizedBox(width: 24, height: 24, child: IconButton(tooltip: 'Go', icon: Icon(Icons.add), onPressed: go))",
+        "SizedBox(width: 48, height: 48, child: IconButton(tooltip: 'Go', icon: Icon(Icons.add), onPressed: go))",
+      ],
+      'icon-button-label': [
+        'IconButton(icon: Icon(Icons.delete), onPressed: remove)',
+        "IconButton(icon: Icon(Icons.delete), tooltip: 'Delete', onPressed: remove)",
+      ],
+      'hardcoded-color': ['Container(color: const Color(0xFF336699))', 'Container(color: Theme.of(context).colorScheme.primary)'],
+      'text-scaling-disabled': [
+        'MediaQuery(data: data.copyWith(textScaler: TextScaler.noScaling), child: child)',
+        'MediaQuery(data: data.copyWith(textScaler: scaler), child: child)',
+      ],
+    },
+  },
 };
