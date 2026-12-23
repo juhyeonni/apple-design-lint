@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
 import { cssSubjects } from './adapters/css.ts';
+import type { Config } from './config.ts';
 import { PROFILES } from './profiles.ts';
 import { check, SOURCES } from './rules.ts';
 import type { Finding, Report, Subject } from './types.ts';
@@ -29,7 +30,7 @@ function walk(path: string): string[] {
     });
 }
 
-export function lint(paths: string[], cwd: string): Report {
+export function lint(paths: string[], cwd: string, config: Config): Report {
   const report: Report = { filesChecked: 0, findings: [], skipped: [] };
   const files = new Set(paths.flatMap((p) => walk(p)));
   for (const path of files) {
@@ -40,7 +41,7 @@ export function lint(paths: string[], cwd: string): Report {
       continue;
     }
     try {
-      report.findings.push(...lintText(readFileSync(path, 'utf8'), adapter, file));
+      report.findings.push(...lintText(readFileSync(path, 'utf8'), adapter, file, config));
       report.filesChecked++;
     } catch (e) {
       report.skipped.push({ file, reason: `could not be parsed: ${(e as Error).message.split('\n')[0]}` });
@@ -49,11 +50,14 @@ export function lint(paths: string[], cwd: string): Report {
   return report;
 }
 
-function lintText(text: string, adapter: Adapter, file: string): Finding[] {
+function lintText(text: string, adapter: Adapter, file: string, { profile, rules }: Config): Finding[] {
   const seen = new Set<string>();
   return adapter(text)
-    .flatMap((s) => check(s, PROFILES.touch))
-    .map((f) => ({ ...f, file, source: SOURCES[f.rule]! }))
+    .flatMap((s) => check(s, PROFILES[profile]))
+    .flatMap((f) => {
+      const severity = rules[f.rule] ?? f.severity;
+      return severity === 'off' ? [] : [{ ...f, severity, file, source: SOURCES[f.rule]! }];
+    })
     .filter((f) => {
       const key = `${f.rule}:${f.line}:${f.message}`;
       return !seen.has(key) && seen.add(key);
