@@ -76,4 +76,33 @@ export const STACKS: Record<string, Stack> = {
       'hardcoded-color': ['<p className="text-[#333]">x</p>', '<p className="text-label">x</p>'],
     },
   },
+  'react-native': {
+    file: 'a.tsx',
+    wrap: (code) => `import { Pressable, StyleSheet, Text } from 'react-native';\n${code}`,
+    rules: {
+      'min-font-size': ['const s = StyleSheet.create({ a: { fontSize: 9 } });', 'const s = StyleSheet.create({ a: { fontSize: 13 } });'],
+      'thin-font-weight': ["const s = StyleSheet.create({ a: { fontWeight: '200' } });", "const s = StyleSheet.create({ a: { fontWeight: '400' } });"],
+      'type-scale': ['const s = StyleSheet.create({ a: { fontSize: 14 } });', 'const s = StyleSheet.create({ a: { fontSize: 15 } });'],
+      contrast: [
+        "const s = StyleSheet.create({ a: { color: '#aaa' } }); const A = () => <Text style={[s.a, { backgroundColor: '#fff' }]}>x</Text>;",
+        "const s = StyleSheet.create({ a: { color: '#333' } }); const A = () => <Text style={[s.a, { backgroundColor: '#fff' }]}>x</Text>;",
+      ],
+      'touch-target': [
+        'const s = StyleSheet.create({ a: { height: 24 } }); const A = () => <Pressable style={s.a}><Text>Go</Text></Pressable>;',
+        'const s = StyleSheet.create({ a: { height: 24 } }); const A = () => <Pressable hitSlop={12} style={s.a}><Text>Go</Text></Pressable>;',
+      ],
+      'icon-button-label': [
+        'const A = () => <Pressable><Ionicons name="trash" /></Pressable>;',
+        'const A = () => <Pressable accessibilityLabel="Delete"><Ionicons name="trash" /></Pressable>;',
+      ],
+      'hardcoded-color': [
+        'const A = () => <Ionicons name="trash" color="#ff0000" />;',
+        "const A = () => <Ionicons name=\"trash\" color={PlatformColor('systemRed')} />;",
+      ],
+      'text-scaling-disabled': [
+        'const A = () => <Text allowFontScaling={false}>x</Text>;',
+        'const A = () => <Text maxFontSizeMultiplier={2}>x</Text>;',
+      ],
+    },
+  },
 };

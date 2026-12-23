@@ -105,6 +105,7 @@ function styleSubject(node: t.Node, scope: Scope): Subject {
     const object = scope.sheets.get(n.object.name)?.get(n.property.name);
     if (object) return objectSubject(object);
   }
+  if (n.type === 'ArrowFunctionExpression') return styleSubject(n.body, scope);
   if (n.type === 'ArrayExpression') return mergeSubjects(...n.elements.map((e) => (e ? styleSubject(e, scope) : {})));
   if (n.type === 'LogicalExpression' || n.type === 'ConditionalExpression') return {};
   return { color: undefined, background: undefined };
@@ -138,12 +139,25 @@ function elementSubjects(el: t.JSXElement, scope: Scope): Subject[] {
   }
   if (name === 'meta' && text('name') === 'viewport') applyViewport(s, text('content') ?? '', line(open));
 
+  applyFontScaling(s, attr('allowFontScaling'), attr('maxFontSizeMultiplier'));
+
   const button = isButton(name, role) || /^(Pressable|Touchable\w+|Button|IconButton)$/.test(name);
   const spread = open.attributes.some((a) => a.type === 'JSXSpreadAttribute');
   if (button && !spread && !isLabeled(open) && combine(el.children.map((c) => content(c, scope))) === 'icon') {
     s.unlabeledIconButton = { value: `<${name}>`, line: line(open) };
   }
   return [s, ...(classText === undefined && classes ? conditionalClasses(classes) : [])];
+}
+
+function applyFontScaling(s: Subject, allow?: t.JSXAttribute, cap?: t.JSXAttribute): void {
+  const literal = (a?: t.JSXAttribute) => (a?.value?.type === 'JSXExpressionContainer' ? a.value.expression : undefined);
+  const [allowed, limit] = [literal(allow), literal(cap)];
+  if (allow && allowed?.type === 'BooleanLiteral' && !allowed.value) {
+    (s.scaling ??= []).push({ value: { actual: 'allowFontScaling={false}', severity: 'error' }, line: line(allow) });
+  }
+  if (cap && limit?.type === 'NumericLiteral' && limit.value > 0 && limit.value < 2) {
+    (s.scaling ??= []).push({ value: { actual: `maxFontSizeMultiplier={${limit.value}}`, severity: 'error' }, line: line(cap) });
+  }
 }
 
 /** Strings inside an expression such as cn('a', on && 'b') may not apply together, so each is read alone. */

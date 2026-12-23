@@ -69,3 +69,14 @@ test('a style kept in a constant is read once, where it is written', () => {
   const found = lint('a.tsx', 'const s = {\n  fontSize: 9,\n};\nconst A = () => <><p style={s}>x</p><p style={s}>y</p></>;');
   assert.deepEqual(found.map((f) => [f.rule, f.line]), [['min-font-size', 2]]);
 });
+
+test('react-native: a scaling cap under 200% is reported, and 0 means no cap', () => {
+  const rn = (n: number) => count('a.tsx', `const A = () => <Text maxFontSizeMultiplier={${n}}>x</Text>;`, 'text-scaling-disabled');
+  assert.equal(rn(1.2), 1);
+  assert.equal(rn(0), 0);
+});
+
+test('react-native: a pressable style function is read', () => {
+  const code = 'const A = () => <Pressable style={({ pressed }) => [{ height: 20 }, pressed && { opacity: 0.5 }]}><Text>Go</Text></Pressable>;';
+  assert.equal(count('a.tsx', code, 'touch-target'), 1);
+});
