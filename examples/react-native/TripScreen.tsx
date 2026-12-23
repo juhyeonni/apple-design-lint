@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, ScrollView, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import tokens from '../../skill/tokens.json';
+import tokens from '../../skills/apple-design/tokens.json';
 
 const { control, radius, space, text } = tokens;
 

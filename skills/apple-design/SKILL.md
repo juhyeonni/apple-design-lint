@@ -23,4 +23,4 @@ Work in this order.
 
 Report what you built, the last lint result, and any warning or checklist item left open.
 
-If the command is missing, build it from the root of the apple-design-lint repository with `cargo install --path .`; if that is not possible, say that the lint did not run.
+If the command is missing, ask to install it with `cargo install --git https://github.com/juhyeonni/apple-design-lint --locked` (needs Rust); if that is not possible, say that the lint did not run.

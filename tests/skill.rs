@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 fn skill() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("skill")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("skills/apple-design")
 }
 
 fn read(name: &str) -> String {

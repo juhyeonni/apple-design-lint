@@ -2,7 +2,7 @@
 
 Helps AI agents build app interfaces that follow Apple's design guidance in any frontend, and checks the code they write.
 
-- **`skill/`**: an agent skill with the design guide, the design tokens (CSS and JSON) and the order of work.
+- **[`skills/apple-design`](skills/apple-design/)**: an agent skill with the design guide, the design tokens (CSS and JSON) and the order of work.
 - **`apple-design-lint`**: a fast command that finds where the code breaks the guidance.
 
 This is an independent project. It is not made or endorsed by Apple. The rules restate Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/), and every finding links to its source.
@@ -10,14 +10,21 @@ This is an independent project. It is not made or endorsed by Apple. The rules r
 ## Use
 
 ```sh
-cargo install --path .
+cargo install --git https://github.com/juhyeonni/apple-design-lint --locked
 apple-design-lint src
 apple-design-lint --format json --profile desktop src/App.tsx
 ```
 
 It exits with 0 when there is no error, 1 when there is one, and 2 when it is used wrongly. A file takes a few milliseconds, so it can run after every save.
 
-To give an agent the skill, copy or link `skill/` into its skills folder under the name `apple-design`.
+In Claude Code, install the skill as a plugin, then ask for an Apple-style screen or run `/apple-design:apple-design`:
+
+```
+/plugin marketplace add juhyeonni/cc-plugins
+/plugin install apple-design@juhyeonni
+```
+
+The plugin brings the skill only; install the command as above. For another agent, copy or link `skills/apple-design` into its skills folder.
 
 ## Rules
 
@@ -32,7 +39,7 @@ To give an agent the skill, copy or link `skill/` into its skills folder under t
 | `hardcoded-color` | yes | yes | yes | yes | yes | yes |
 | `text-scaling-disabled` | yes | yes | yes | yes | yes | yes |
 
-HTML and JSX/TSX include Tailwind's default classes. [The guide](skill/guide.md) says what each rule asks for and how to fix it.
+HTML and JSX/TSX include Tailwind's default classes. [The guide](skills/apple-design/guide.md) says what each rule asks for and how to fix it.
 
 ## Settings
 
@@ -63,3 +70,7 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 cargo run --release -- examples
 ```
+
+## License
+
+[MIT](LICENSE)

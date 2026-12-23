@@ -3,6 +3,8 @@ name = "apple-design-lint"
 version = "0.1.0"
 edition = "2021"
 publish = false
+license = "MIT"
+repository = "https://github.com/juhyeonni/apple-design-lint"
 
 # Tests time the binary, so dependencies are optimized in every profile.
 [profile.dev]

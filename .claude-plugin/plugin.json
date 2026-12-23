@@ -1,0 +1,13 @@
+{
+  "name": "apple-design",
+  "displayName": "Apple Design",
+  "version": "0.1.0",
+  "description": "Build app interfaces that follow Apple's design guidance in any frontend, and check the code with a fast lint. A skill gives Claude the guide, the design tokens and the order of work; the apple-design-lint command finds small text, low contrast, small touch targets, unlabeled icon buttons and more in web, React Native, SwiftUI and Flutter code.",
+  "author": {
+    "name": "Juhyeon Lee"
+  },
+  "homepage": "https://github.com/juhyeonni/apple-design-lint",
+  "repository": "https://github.com/juhyeonni/apple-design-lint",
+  "license": "MIT",
+  "keywords": ["design", "lint", "accessibility", "human-interface-guidelines", "frontend", "react-native", "swiftui", "flutter"]
+}
